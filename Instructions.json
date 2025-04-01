@@ -1,15 +1,15 @@
 {
   "_meta": {
     "license": {
-      "copyright": "Copyright (c) 2010-2024 Arm Limited or its affiliates. All rights reserved.",
+      "copyright": "Copyright (c) 2010-2025 Arm Limited or its affiliates. All rights reserved.",
       "info": "This document is Non-confidential and licensed under the BSD 3-clause license."
     },
     "version": {
       "architecture": "v9Ap6-A",
-      "build": "406",
-      "ref": "5e0a212688c6bd7aee92394b6f5e491b4d0fee1d",
-      "schema": "2.5.3",
-      "timestamp": "Sun Dec 15 22:18:44 2024 UTC"
+      "build": "445",
+      "ref": "154105dd5041532b480d9ef0c018b8420cbe5c19",
+      "schema": "2.5.5",
+      "timestamp": "Fri Mar 21 17:42:54 2025 UTC"
     }
   },
   "_type": "Instruction.Instructions",
@@ -87496,7 +87496,7 @@
                       "arguments": [
                         {
                           "_type": "AST.Identifier",
-                          "value": "FEAT_SME2p2"
+                          "value": "FEAT_SSVE_FEXPA"
                         }
                       ],
                       "name": "IsFeatureImplemented"
@@ -91309,8 +91309,28 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.Bool",
-                    "value": true
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_SVE2"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "||",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_SME"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -91792,8 +91812,28 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.Bool",
-                    "value": true
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_SVE2"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "||",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_SME"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -91920,28 +91960,8 @@
                 }
               ],
               "condition": {
-                "_type": "AST.BinaryOp",
-                "left": {
-                  "_type": "AST.Function",
-                  "arguments": [
-                    {
-                      "_type": "AST.Identifier",
-                      "value": "FEAT_SVE2"
-                    }
-                  ],
-                  "name": "IsFeatureImplemented"
-                },
-                "op": "||",
-                "right": {
-                  "_type": "AST.Function",
-                  "arguments": [
-                    {
-                      "_type": "AST.Identifier",
-                      "value": "FEAT_SME"
-                    }
-                  ],
-                  "name": "IsFeatureImplemented"
-                }
+                "_type": "AST.Bool",
+                "value": true
               },
               "encoding": {
                 "_type": "Instruction.Encodeset.Encodeset",
@@ -161192,14 +161212,76 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.BinaryOp",
+                              "left": {
+                                "_type": "AST.Identifier",
+                                "value": "U"
+                              },
+                              "op": "==",
+                              "right": {
+                                "_type": "Values.Value",
+                                "meaning": null,
+                                "value": "'0'"
+                              }
+                            },
+                            "op": "&&",
+                            "right": {
+                              "_type": "AST.BinaryOp",
+                              "left": {
+                                "_type": "AST.Identifier",
+                                "value": "size"
+                              },
+                              "op": "!=",
+                              "right": {
+                                "_type": "Values.Value",
+                                "meaning": null,
+                                "value": "'01'"
+                              }
+                            }
+                          },
+                          "op": "&&",
+                          "right": {
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "size"
+                            },
+                            "op": "!=",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'00'"
+                            }
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'0'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -161378,14 +161460,76 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.BinaryOp",
+                              "left": {
+                                "_type": "AST.Identifier",
+                                "value": "U"
+                              },
+                              "op": "==",
+                              "right": {
+                                "_type": "Values.Value",
+                                "meaning": null,
+                                "value": "'1'"
+                              }
+                            },
+                            "op": "&&",
+                            "right": {
+                              "_type": "AST.BinaryOp",
+                              "left": {
+                                "_type": "AST.Identifier",
+                                "value": "size"
+                              },
+                              "op": "!=",
+                              "right": {
+                                "_type": "Values.Value",
+                                "meaning": null,
+                                "value": "'01'"
+                              }
+                            }
+                          },
+                          "op": "&&",
+                          "right": {
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "size"
+                            },
+                            "op": "!=",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'00'"
+                            }
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'1'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -161500,28 +161644,8 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.BinaryOp",
-                    "left": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SVE"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    },
-                    "op": "||",
-                    "right": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SME"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    }
+                    "_type": "AST.Bool",
+                    "value": true
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -174277,8 +174401,28 @@
                       "assertions": null,
                       "children": [],
                       "condition": {
-                        "_type": "AST.Bool",
-                        "value": true
+                        "_type": "AST.BinaryOp",
+                        "left": {
+                          "_type": "AST.Function",
+                          "arguments": [
+                            {
+                              "_type": "AST.Identifier",
+                              "value": "FEAT_SVE2"
+                            }
+                          ],
+                          "name": "IsFeatureImplemented"
+                        },
+                        "op": "||",
+                        "right": {
+                          "_type": "AST.Function",
+                          "arguments": [
+                            {
+                              "_type": "AST.Identifier",
+                              "value": "FEAT_SME"
+                            }
+                          ],
+                          "name": "IsFeatureImplemented"
+                        }
                       },
                       "decode": null,
                       "disassemble": null,
@@ -174467,14 +174611,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'0'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'0'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -174683,14 +174855,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'0'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'0'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -174899,14 +175099,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'1'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'1'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -175115,14 +175343,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'1'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'1'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -175255,28 +175511,8 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.BinaryOp",
-                    "left": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SVE2"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    },
-                    "op": "||",
-                    "right": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SME"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    }
+                    "_type": "AST.Bool",
+                    "value": true
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -180968,14 +181204,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'0'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'0'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -181168,14 +181432,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'0'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'0'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -181368,14 +181660,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'1'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'1'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -181568,14 +181888,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'1'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'1'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -181708,28 +182056,8 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.BinaryOp",
-                    "left": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SVE"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    },
-                    "op": "||",
-                    "right": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SME"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    }
+                    "_type": "AST.Bool",
+                    "value": true
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -199420,28 +199748,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -199660,28 +200016,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -199900,28 +200284,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -200140,28 +200552,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -200380,28 +200820,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -200620,28 +201088,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -200860,28 +201356,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -201100,28 +201624,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -201340,28 +201892,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'0'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'0'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -201580,28 +202160,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -201820,28 +202428,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -202060,28 +202696,56 @@
                         "left": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "T"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "T"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           },
-                          "op": "==",
+                          "op": "&&",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.BinaryOp",
+                            "left": {
+                              "_type": "AST.Identifier",
+                              "value": "U"
+                            },
+                            "op": "==",
+                            "right": {
+                              "_type": "Values.Value",
+                              "meaning": null,
+                              "value": "'1'"
+                            }
                           }
                         },
                         "op": "&&",
                         "right": {
                           "_type": "AST.BinaryOp",
                           "left": {
-                            "_type": "AST.Identifier",
-                            "value": "U"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           },
-                          "op": "==",
+                          "op": "||",
                           "right": {
-                            "_type": "Values.Value",
-                            "meaning": null,
-                            "value": "'1'"
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
                           }
                         }
                       },
@@ -202234,28 +202898,8 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.BinaryOp",
-                    "left": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SVE2"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    },
-                    "op": "||",
-                    "right": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SME"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    }
+                    "_type": "AST.Bool",
+                    "value": true
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -202413,7 +203057,7 @@
                       },
                       {
                         "_type": "Instruction.Encodeset.Field",
-                        "name": "Zd",
+                        "name": "opc",
                         "range": {
                           "_type": "Range",
                           "start": 0,
@@ -220006,14 +220650,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'0'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'0'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2p1"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -220255,8 +220927,28 @@
                       "assertions": null,
                       "children": [],
                       "condition": {
-                        "_type": "AST.Bool",
-                        "value": true
+                        "_type": "AST.BinaryOp",
+                        "left": {
+                          "_type": "AST.Function",
+                          "arguments": [
+                            {
+                              "_type": "AST.Identifier",
+                              "value": "FEAT_SME2"
+                            }
+                          ],
+                          "name": "IsFeatureImplemented"
+                        },
+                        "op": "||",
+                        "right": {
+                          "_type": "AST.Function",
+                          "arguments": [
+                            {
+                              "_type": "AST.Identifier",
+                              "value": "FEAT_SVE2p1"
+                            }
+                          ],
+                          "name": "IsFeatureImplemented"
+                        }
                       },
                       "decode": null,
                       "disassemble": null,
@@ -220462,14 +221154,42 @@
                       "condition": {
                         "_type": "AST.BinaryOp",
                         "left": {
-                          "_type": "AST.Identifier",
-                          "value": "U"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Identifier",
+                            "value": "U"
+                          },
+                          "op": "==",
+                          "right": {
+                            "_type": "Values.Value",
+                            "meaning": null,
+                            "value": "'1'"
+                          }
                         },
-                        "op": "==",
+                        "op": "&&",
                         "right": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'1'"
+                          "_type": "AST.BinaryOp",
+                          "left": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SME2"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          },
+                          "op": "||",
+                          "right": {
+                            "_type": "AST.Function",
+                            "arguments": [
+                              {
+                                "_type": "AST.Identifier",
+                                "value": "FEAT_SVE2p1"
+                              }
+                            ],
+                            "name": "IsFeatureImplemented"
+                          }
                         }
                       },
                       "decode": null,
@@ -220637,28 +221357,8 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.BinaryOp",
-                    "left": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SME2"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    },
-                    "op": "||",
-                    "right": {
-                      "_type": "AST.Function",
-                      "arguments": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "FEAT_SVE2p1"
-                        }
-                      ],
-                      "name": "IsFeatureImplemented"
-                    }
+                    "_type": "AST.Bool",
+                    "value": true
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -220683,7 +221383,7 @@
                       },
                       {
                         "_type": "Instruction.Encodeset.Field",
-                        "name": "tszh",
+                        "name": "op0",
                         "range": {
                           "_type": "Range",
                           "start": 22,
@@ -220702,40 +221402,21 @@
                       },
                       {
                         "_type": "Instruction.Encodeset.Field",
-                        "name": "tszl",
-                        "range": {
-                          "_type": "Range",
-                          "start": 20,
-                          "width": 1
-                        },
-                        "should_be_mask": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'0'"
-                        },
-                        "value": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'x'"
-                        }
-                      },
-                      {
-                        "_type": "Instruction.Encodeset.Field",
-                        "name": "imm4",
+                        "name": "opc",
                         "range": {
                           "_type": "Range",
                           "start": 16,
-                          "width": 4
+                          "width": 5
                         },
                         "should_be_mask": {
                           "_type": "Values.Value",
                           "meaning": null,
-                          "value": "'0000'"
+                          "value": "'00000'"
                         },
                         "value": {
                           "_type": "Values.Value",
                           "meaning": null,
-                          "value": "'xxxx'"
+                          "value": "'xxxxx'"
                         }
                       },
                       {
@@ -220758,7 +221439,7 @@
                       },
                       {
                         "_type": "Instruction.Encodeset.Field",
-                        "name": "op",
+                        "name": "op1",
                         "range": {
                           "_type": "Range",
                           "start": 13,
@@ -492988,89 +493669,50 @@
               "_type": "Instruction.InstructionGroup",
               "children": [
                 {
-                  "_type": "Instruction.InstructionGroup",
-                  "children": [
-                    {
-                      "_type": "Instruction.Instruction",
-                      "assemble": null,
-                      "assembly": {
-                        "_type": "Instruction.Assembly",
-                        "description": null,
-                        "symbols": [
-                          {
-                            "_type": "Instruction.Symbols.Literal",
-                            "value": "ZERO"
-                          },
-                          {
-                            "_type": "Instruction.Symbols.RuleReference",
-                            "rule_id": "SPACE"
-                          },
-                          {
-                            "_type": "Instruction.Symbols.Literal",
-                            "value": "{"
-                          },
-                          {
-                            "_type": "Instruction.Symbols.RuleReference",
-                            "rule_id": "OPT_SPACE"
-                          },
-                          {
-                            "_type": "Instruction.Symbols.Literal",
-                            "value": "ZT0"
-                          },
-                          {
-                            "_type": "Instruction.Symbols.RuleReference",
-                            "rule_id": "OPT_SPACE"
-                          },
-                          {
-                            "_type": "Instruction.Symbols.Literal",
-                            "value": "}"
-                          }
-                        ]
+                  "_type": "Instruction.Instruction",
+                  "assemble": null,
+                  "assembly": {
+                    "_type": "Instruction.Assembly",
+                    "description": null,
+                    "symbols": [
+                      {
+                        "_type": "Instruction.Symbols.Literal",
+                        "value": "ZERO"
                       },
-                      "assertions": null,
-                      "children": [],
-                      "condition": {
-                        "_type": "AST.Bool",
-                        "value": true
+                      {
+                        "_type": "Instruction.Symbols.RuleReference",
+                        "rule_id": "SPACE"
                       },
-                      "decode": null,
-                      "disassemble": null,
-                      "encoding": {
-                        "_type": "Instruction.Encodeset.Encodeset",
-                        "values": [
-                          {
-                            "_type": "Instruction.Encodeset.Bits",
-                            "range": {
-                              "_type": "Range",
-                              "start": 0,
-                              "width": 4
-                            },
-                            "should_be_mask": {
-                              "_type": "Values.Value",
-                              "meaning": null,
-                              "value": "'0000'"
-                            },
-                            "value": {
-                              "_type": "Values.Value",
-                              "meaning": null,
-                              "value": "'0001'"
-                            }
-                          }
-                        ],
-                        "width": 32
+                      {
+                        "_type": "Instruction.Symbols.Literal",
+                        "value": "{"
                       },
-                      "name": "zero_zt_i_",
-                      "operation_id": "zero_zt_i",
-                      "operational_note": null,
-                      "preferred": null,
-                      "properties": {},
-                      "title": null
-                    }
-                  ],
+                      {
+                        "_type": "Instruction.Symbols.RuleReference",
+                        "rule_id": "OPT_SPACE"
+                      },
+                      {
+                        "_type": "Instruction.Symbols.Literal",
+                        "value": "ZT0"
+                      },
+                      {
+                        "_type": "Instruction.Symbols.RuleReference",
+                        "rule_id": "OPT_SPACE"
+                      },
+                      {
+                        "_type": "Instruction.Symbols.Literal",
+                        "value": "}"
+                      }
+                    ]
+                  },
+                  "assertions": null,
+                  "children": [],
                   "condition": {
                     "_type": "AST.Bool",
                     "value": true
                   },
+                  "decode": null,
+                  "disassemble": null,
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
                     "values": [
@@ -493078,44 +493720,28 @@
                         "_type": "Instruction.Encodeset.Bits",
                         "range": {
                           "_type": "Range",
-                          "start": 4,
-                          "width": 14
-                        },
-                        "should_be_mask": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'00000000000000'"
-                        },
-                        "value": {
-                          "_type": "Values.Value",
-                          "meaning": null,
-                          "value": "'00000000000000'"
-                        }
-                      },
-                      {
-                        "_type": "Instruction.Encodeset.Field",
-                        "name": "opc",
-                        "range": {
-                          "_type": "Range",
                           "start": 0,
-                          "width": 4
+                          "width": 18
                         },
                         "should_be_mask": {
                           "_type": "Values.Value",
                           "meaning": null,
-                          "value": "'0000'"
+                          "value": "'000000000000000000'"
                         },
                         "value": {
                           "_type": "Values.Value",
                           "meaning": null,
-                          "value": "'xxxx'"
+                          "value": "'000000000000000001'"
                         }
                       }
                     ],
                     "width": 32
                   },
-                  "name": "mortlach_zero_zt",
-                  "operation_id": null,
+                  "name": "zero_zt_i_",
+                  "operation_id": "zero_zt_i",
+                  "operational_note": null,
+                  "preferred": null,
+                  "properties": {},
                   "title": null
                 }
               ],
@@ -493185,6 +493811,25 @@
                       "_type": "Values.Value",
                       "meaning": null,
                       "value": "'xxxxxxxxxxxxxx'"
+                    }
+                  },
+                  {
+                    "_type": "Instruction.Encodeset.Field",
+                    "name": "opc",
+                    "range": {
+                      "_type": "Range",
+                      "start": 0,
+                      "width": 4
+                    },
+                    "should_be_mask": {
+                      "_type": "Values.Value",
+                      "meaning": null,
+                      "value": "'0000'"
+                    },
+                    "value": {
+                      "_type": "Values.Value",
+                      "meaning": null,
+                      "value": "'xxxx'"
                     }
                   }
                 ],
@@ -495240,8 +495885,14 @@
                       "assertions": null,
                       "children": [],
                       "condition": {
-                        "_type": "AST.Bool",
-                        "value": true
+                        "_type": "AST.Function",
+                        "arguments": [
+                          {
+                            "_type": "AST.Identifier",
+                            "value": "FEAT_SME2"
+                          }
+                        ],
+                        "name": "IsFeatureImplemented"
                       },
                       "decode": null,
                       "disassemble": null,
@@ -495430,8 +496081,14 @@
                       "assertions": null,
                       "children": [],
                       "condition": {
-                        "_type": "AST.Bool",
-                        "value": true
+                        "_type": "AST.Function",
+                        "arguments": [
+                          {
+                            "_type": "AST.Identifier",
+                            "value": "FEAT_SME2"
+                          }
+                        ],
+                        "name": "IsFeatureImplemented"
                       },
                       "decode": null,
                       "disassemble": null,
@@ -495562,14 +496219,8 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_SME2"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.Bool",
+                    "value": true
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -497855,8 +498506,14 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.Bool",
-                    "value": true
+                    "_type": "AST.Function",
+                    "arguments": [
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "FEAT_SME2p1"
+                      }
+                    ],
+                    "name": "IsFeatureImplemented"
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -498553,8 +499210,14 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.Bool",
-                    "value": true
+                    "_type": "AST.Function",
+                    "arguments": [
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "FEAT_SME2p1"
+                      }
+                    ],
+                    "name": "IsFeatureImplemented"
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -498953,14 +499616,28 @@
                     }
                   ],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_SME_LUTv2"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_SME2p1"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_SME_LUTv2"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "encoding": {
                     "_type": "Instruction.Encodeset.Encodeset",
@@ -499123,14 +499800,8 @@
                 }
               ],
               "condition": {
-                "_type": "AST.Function",
-                "arguments": [
-                  {
-                    "_type": "AST.Identifier",
-                    "value": "FEAT_SME2p1"
-                  }
-                ],
-                "name": "IsFeatureImplemented"
+                "_type": "AST.Bool",
+                "value": true
               },
               "encoding": {
                 "_type": "Instruction.Encodeset.Encodeset",
@@ -739851,14 +740522,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -740004,14 +740689,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -740157,14 +740856,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -740310,14 +741023,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -740463,14 +741190,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -740616,14 +741357,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -740769,14 +741524,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -740922,14 +741691,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -741075,14 +741858,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -741228,14 +742025,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -741381,14 +742192,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,
@@ -741534,14 +742359,28 @@
                   "assertions": null,
                   "children": [],
                   "condition": {
-                    "_type": "AST.Function",
-                    "arguments": [
-                      {
-                        "_type": "AST.Identifier",
-                        "value": "FEAT_MOPS"
-                      }
-                    ],
-                    "name": "IsFeatureImplemented"
+                    "_type": "AST.BinaryOp",
+                    "left": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MOPS"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    },
+                    "op": "&&",
+                    "right": {
+                      "_type": "AST.Function",
+                      "arguments": [
+                        {
+                          "_type": "AST.Identifier",
+                          "value": "FEAT_MTE"
+                        }
+                      ],
+                      "name": "IsFeatureImplemented"
+                    }
                   },
                   "decode": null,
                   "disassemble": null,

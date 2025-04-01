@@ -1,19 +1,23 @@
 {
   "_meta": {
     "license": {
-      "copyright": "Copyright (c) 2010-2024 Arm Limited or its affiliates. All rights reserved.",
+      "copyright": "Copyright (c) 2010-2025 Arm Limited or its affiliates. All rights reserved.",
       "info": "This document is Non-confidential and licensed under the BSD 3-clause license."
     },
     "version": {
       "architecture": "v9Ap6-A",
-      "build": "406",
-      "ref": "5e0a212688c6bd7aee92394b6f5e491b4d0fee1d",
-      "schema": "2.5.3",
-      "timestamp": "Sun Dec 15 22:18:44 2024 UTC"
+      "build": "445",
+      "ref": "154105dd5041532b480d9ef0c018b8420cbe5c19",
+      "schema": "2.5.5",
+      "timestamp": "Fri Mar 21 17:42:54 2025 UTC"
     }
   },
   "_type": "Features",
   "constraints": [
+    {
+      "_type": "AST.Bool",
+      "value": true
+    },
     {
       "_type": "AST.BinaryOp",
       "left": {
@@ -165,6 +169,26 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64EL2"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_TGran4K"
+            }
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_S2TGran4K"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
             "_type": "AST.Identifier",
             "value": "FEAT_AA64EL1"
           },
@@ -221,7 +245,7 @@
             "_type": "AST.Identifier",
             "value": "FEAT_S2TGran4K"
           },
-          "op": "<->",
+          "op": "-->",
           "right": {
             "_type": "AST.BinaryOp",
             "left": {
@@ -347,6 +371,26 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64EL2"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_TGran16K"
+            }
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_S2TGran16K"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
             "_type": "AST.Identifier",
             "value": "FEAT_AA64EL1"
           },
@@ -403,7 +447,7 @@
             "_type": "AST.Identifier",
             "value": "FEAT_S2TGran16K"
           },
-          "op": "<->",
+          "op": "-->",
           "right": {
             "_type": "AST.BinaryOp",
             "left": {
@@ -529,6 +573,26 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64EL2"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_TGran64K"
+            }
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_S2TGran64K"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
             "_type": "AST.Identifier",
             "value": "FEAT_AA64EL1"
           },
@@ -585,7 +649,7 @@
             "_type": "AST.Identifier",
             "value": "FEAT_S2TGran64K"
           },
-          "op": "<->",
+          "op": "-->",
           "right": {
             "_type": "AST.BinaryOp",
             "left": {
@@ -4089,6 +4153,46 @@
           "_type": "AST.BinaryOp",
           "left": {
             "_type": "AST.Identifier",
+            "value": "FEAT_AA64EL1"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_PMUv3_TH2"
+            },
+            "op": "<->",
+            "right": {
+              "_type": "AST.BinaryOp",
+              "left": {
+                "_type": "AST.Function",
+                "arguments": [
+                  {
+                    "_type": "Types.Field",
+                    "value": {
+                      "field": "EDGE",
+                      "instance": null,
+                      "name": "PMMIR_EL1",
+                      "slices": null,
+                      "state": "AArch64"
+                    }
+                  }
+                ],
+                "name": "UInt"
+              },
+              "op": ">=",
+              "right": {
+                "_type": "AST.Integer",
+                "value": 2
+              }
+            }
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
             "value": "FEAT_PMUv3_EXT"
           },
           "op": "-->",
@@ -4102,60 +4206,32 @@
             "right": {
               "_type": "AST.BinaryOp",
               "left": {
-                "_type": "AST.BinaryOp",
-                "left": {
-                  "_type": "AST.Function",
-                  "arguments": [
-                    {
-                      "_type": "Types.Field",
-                      "value": {
-                        "field": "EDGE",
-                        "instance": null,
-                        "name": "PMMIR_EL1",
-                        "slices": null,
-                        "state": "AArch64"
+                "_type": "AST.Function",
+                "arguments": [
+                  {
+                    "_type": "AST.DotAtom",
+                    "values": [
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "PMU"
+                      },
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "PMMIR"
+                      },
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "EDGE"
                       }
-                    }
-                  ],
-                  "name": "UInt"
-                },
-                "op": ">=",
-                "right": {
-                  "_type": "AST.Integer",
-                  "value": 2
-                }
+                    ]
+                  }
+                ],
+                "name": "UInt"
               },
-              "op": "||",
+              "op": ">=",
               "right": {
-                "_type": "AST.BinaryOp",
-                "left": {
-                  "_type": "AST.Function",
-                  "arguments": [
-                    {
-                      "_type": "AST.DotAtom",
-                      "values": [
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "PMU"
-                        },
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "PMMIR"
-                        },
-                        {
-                          "_type": "AST.Identifier",
-                          "value": "EDGE"
-                        }
-                      ]
-                    }
-                  ],
-                  "name": "UInt"
-                },
-                "op": ">=",
-                "right": {
-                  "_type": "AST.Integer",
-                  "value": 2
-                }
+                "_type": "AST.Integer",
+                "value": 2
               }
             }
           }
@@ -5172,8 +5248,16 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.Identifier",
-            "value": "FEAT_ADERR"
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_ADERR"
+            }
           },
           "op": "-->",
           "right": {
@@ -5333,8 +5417,16 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.Identifier",
-            "value": "FEAT_ANERR"
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_ANERR"
+            }
           },
           "op": "-->",
           "right": {
@@ -5482,8 +5574,16 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.Identifier",
-            "value": "FEAT_DoubleFault2"
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_DoubleFault2"
+            }
           },
           "op": "-->",
           "right": {
@@ -5591,8 +5691,16 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.Identifier",
-            "value": "FEAT_PFAR"
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_PFAR"
+            }
           },
           "op": "-->",
           "right": {
@@ -6882,6 +6990,18 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_SME2p2"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_SSVE_FEXPA"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
             "_type": "AST.BinaryOp",
             "left": {
               "_type": "AST.Identifier",
@@ -7530,12 +7650,12 @@
             "_type": "AST.BinaryOp",
             "left": {
               "_type": "AST.Identifier",
-              "value": "FEAT_MTE2"
+              "value": "v8Ap9"
             },
             "op": "&&",
             "right": {
               "_type": "AST.Identifier",
-              "value": "v8Ap9"
+              "value": "FEAT_MTE2"
             }
           },
           "op": "-->",
@@ -7914,12 +8034,12 @@
             "_type": "AST.BinaryOp",
             "left": {
               "_type": "AST.Identifier",
-              "value": "FEAT_MTE2"
+              "value": "v8Ap9"
             },
             "op": "&&",
             "right": {
               "_type": "AST.Identifier",
-              "value": "v8Ap9"
+              "value": "FEAT_MTE2"
             }
           },
           "op": "-->",
@@ -10699,21 +10819,13 @@
             "left": {
               "_type": "AST.BinaryOp",
               "left": {
-                "_type": "AST.BinaryOp",
-                "left": {
-                  "_type": "AST.Identifier",
-                  "value": "FEAT_AA64EL3"
-                },
-                "op": "&&",
-                "right": {
-                  "_type": "AST.Identifier",
-                  "value": "FEAT_AA64EL2"
-                }
+                "_type": "AST.Identifier",
+                "value": "FEAT_AA64EL3"
               },
               "op": "&&",
               "right": {
                 "_type": "AST.Identifier",
-                "value": "FEAT_PMULL"
+                "value": "FEAT_AA64EL2"
               }
             },
             "op": "&&",
@@ -11159,7 +11271,7 @@
           "op": "-->",
           "right": {
             "_type": "AST.Identifier",
-            "value": "v9Ap5"
+            "value": "v9Ap4"
           }
         },
         {
@@ -12907,6 +13019,83 @@
           "_type": "AST.BinaryOp",
           "left": {
             "_type": "AST.Identifier",
+            "value": "FEAT_SSVE_FEXPA"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "v9Ap4"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_SSVE_FEXPA"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_SME2p1"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA64EL1"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_SSVE_FEXPA"
+            },
+            "op": "<->",
+            "right": {
+              "_type": "AST.BinaryOp",
+              "left": {
+                "_type": "AST.Function",
+                "arguments": [
+                  {
+                    "_type": "Types.Field",
+                    "value": {
+                      "field": "SFEXPA",
+                      "instance": null,
+                      "name": "ID_AA64SMFR0_EL1",
+                      "slices": null,
+                      "state": "AArch64"
+                    }
+                  }
+                ],
+                "name": "UInt"
+              },
+              "op": ">=",
+              "right": {
+                "_type": "AST.Integer",
+                "value": 1
+              }
+            }
+          }
+        }
+      ],
+      "description": null,
+      "name": "FEAT_SSVE_FEXPA",
+      "title": null,
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "_type": "Parameters.Boolean",
+      "configured_by": "user",
+      "constraints": [
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
             "value": "FEAT_SVE_BitPerm"
           },
           "op": "-->",
@@ -13633,8 +13822,16 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.Identifier",
-            "value": "v9Ap6"
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_FP"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "v9Ap6"
+            }
           },
           "op": "-->",
           "right": {
@@ -15789,47 +15986,47 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_PMUv3_EXT"
+          },
+          "op": "-->",
+          "right": {
             "_type": "AST.BinaryOp",
             "left": {
               "_type": "AST.Identifier",
               "value": "FEAT_PMUv3_TH"
             },
-            "op": "&&",
+            "op": "<->",
             "right": {
-              "_type": "AST.Identifier",
-              "value": "FEAT_PMUv3_EXT"
-            }
-          },
-          "op": "<->",
-          "right": {
-            "_type": "AST.BinaryOp",
-            "left": {
-              "_type": "AST.Function",
-              "arguments": [
-                {
-                  "_type": "AST.DotAtom",
-                  "values": [
-                    {
-                      "_type": "AST.Identifier",
-                      "value": "PMU"
-                    },
-                    {
-                      "_type": "AST.Identifier",
-                      "value": "PMMIR"
-                    },
-                    {
-                      "_type": "AST.Identifier",
-                      "value": "THWIDTH"
-                    }
-                  ]
-                }
-              ],
-              "name": "UInt"
-            },
-            "op": ">=",
-            "right": {
-              "_type": "AST.Integer",
-              "value": 1
+              "_type": "AST.BinaryOp",
+              "left": {
+                "_type": "AST.Function",
+                "arguments": [
+                  {
+                    "_type": "AST.DotAtom",
+                    "values": [
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "PMU"
+                      },
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "PMMIR"
+                      },
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "THWIDTH"
+                      }
+                    ]
+                  }
+                ],
+                "name": "UInt"
+              },
+              "op": ">=",
+              "right": {
+                "_type": "AST.Integer",
+                "value": 1
+              }
             }
           }
         }
@@ -15945,47 +16142,47 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_PMUv3_EXT"
+          },
+          "op": "-->",
+          "right": {
             "_type": "AST.BinaryOp",
             "left": {
               "_type": "AST.Identifier",
               "value": "FEAT_PMUv3_EDGE"
             },
-            "op": "&&",
+            "op": "<->",
             "right": {
-              "_type": "AST.Identifier",
-              "value": "FEAT_PMUv3_EXT"
-            }
-          },
-          "op": "<->",
-          "right": {
-            "_type": "AST.BinaryOp",
-            "left": {
-              "_type": "AST.Function",
-              "arguments": [
-                {
-                  "_type": "AST.DotAtom",
-                  "values": [
-                    {
-                      "_type": "AST.Identifier",
-                      "value": "PMU"
-                    },
-                    {
-                      "_type": "AST.Identifier",
-                      "value": "PMMIR"
-                    },
-                    {
-                      "_type": "AST.Identifier",
-                      "value": "EDGE"
-                    }
-                  ]
-                }
-              ],
-              "name": "UInt"
-            },
-            "op": ">=",
-            "right": {
-              "_type": "AST.Integer",
-              "value": 1
+              "_type": "AST.BinaryOp",
+              "left": {
+                "_type": "AST.Function",
+                "arguments": [
+                  {
+                    "_type": "AST.DotAtom",
+                    "values": [
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "PMU"
+                      },
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "PMMIR"
+                      },
+                      {
+                        "_type": "AST.Identifier",
+                        "value": "EDGE"
+                      }
+                    ]
+                  }
+                ],
+                "name": "UInt"
+              },
+              "op": ">=",
+              "right": {
+                "_type": "AST.Integer",
+                "value": 1
+              }
             }
           }
         }
@@ -16366,8 +16563,16 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.Identifier",
-            "value": "FEAT_HCX"
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_HCX"
+            }
           },
           "op": "-->",
           "right": {
@@ -18130,16 +18335,8 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.BinaryOp",
-            "left": {
-              "_type": "AST.Identifier",
-              "value": "FEAT_PMUv3_ICNTR"
-            },
-            "op": "&&",
-            "right": {
-              "_type": "AST.Identifier",
-              "value": "FEAT_PMUv3_EXT"
-            }
+            "_type": "AST.Identifier",
+            "value": "FEAT_PMUv3_EXT"
           },
           "op": "-->",
           "right": {
@@ -19621,8 +19818,16 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.Identifier",
-            "value": "FEAT_CP15SDISABLE2"
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA32"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_CP15SDISABLE2"
+            }
           },
           "op": "-->",
           "right": {
@@ -19812,8 +20017,16 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.Identifier",
-            "value": "FEAT_ECV_POFF"
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_ECV_POFF"
+            }
           },
           "op": "-->",
           "right": {
@@ -24997,7 +25210,7 @@
           "op": "-->",
           "right": {
             "_type": "AST.Identifier",
-            "value": "v9Ap5"
+            "value": "v9Ap0"
           }
         },
         {
@@ -27974,16 +28187,8 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.BinaryOp",
-            "left": {
-              "_type": "AST.Identifier",
-              "value": "FEAT_AA64EL1"
-            },
-            "op": "&&",
-            "right": {
-              "_type": "AST.Identifier",
-              "value": "FEAT_AA32EL0"
-            }
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA64EL1"
           },
           "op": "-->",
           "right": {
@@ -28308,39 +28513,31 @@
             "_type": "AST.BinaryOp",
             "left": {
               "_type": "AST.Identifier",
-              "value": "FEAT_AA64EL1"
+              "value": "FEAT_SPEv1p1"
             },
-            "op": "-->",
+            "op": "<->",
             "right": {
               "_type": "AST.BinaryOp",
               "left": {
-                "_type": "AST.Identifier",
-                "value": "FEAT_SPEv1p1"
-              },
-              "op": "<->",
-              "right": {
-                "_type": "AST.BinaryOp",
-                "left": {
-                  "_type": "AST.Function",
-                  "arguments": [
-                    {
-                      "_type": "Types.Field",
-                      "value": {
-                        "field": "PMSVer",
-                        "instance": null,
-                        "name": "ID_AA64DFR0_EL1",
-                        "slices": null,
-                        "state": "AArch64"
-                      }
+                "_type": "AST.Function",
+                "arguments": [
+                  {
+                    "_type": "Types.Field",
+                    "value": {
+                      "field": "PMSVer",
+                      "instance": null,
+                      "name": "ID_AA64DFR0_EL1",
+                      "slices": null,
+                      "state": "AArch64"
                     }
-                  ],
-                  "name": "UInt"
-                },
-                "op": ">=",
-                "right": {
-                  "_type": "AST.Integer",
-                  "value": 2
-                }
+                  }
+                ],
+                "name": "UInt"
+              },
+              "op": ">=",
+              "right": {
+                "_type": "AST.Integer",
+                "value": 2
               }
             }
           }
@@ -28386,6 +28583,38 @@
           "_type": "AST.BinaryOp",
           "left": {
             "_type": "AST.Identifier",
+            "value": "FEAT_PACQARMA3"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.UnaryOp",
+            "expr": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_PACQARMA5"
+            },
+            "op": "!"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_PACQARMA3"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.UnaryOp",
+            "expr": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_PACIMP"
+            },
+            "op": "!"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
             "value": "FEAT_AA64EL1"
           },
           "op": "-->",
@@ -28422,7 +28651,7 @@
                   "value": 1
                 }
               },
-              "op": "||",
+              "op": "&&",
               "right": {
                 "_type": "AST.BinaryOp",
                 "left": {
@@ -28491,6 +28720,38 @@
           "_type": "AST.BinaryOp",
           "left": {
             "_type": "AST.Identifier",
+            "value": "FEAT_PACQARMA5"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.UnaryOp",
+            "expr": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_PACQARMA3"
+            },
+            "op": "!"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_PACQARMA5"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.UnaryOp",
+            "expr": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_PACIMP"
+            },
+            "op": "!"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
             "value": "FEAT_AA64EL1"
           },
           "op": "-->",
@@ -28527,7 +28788,7 @@
                   "value": 1
                 }
               },
-              "op": "||",
+              "op": "&&",
               "right": {
                 "_type": "AST.BinaryOp",
                 "left": {
@@ -28596,6 +28857,38 @@
           "_type": "AST.BinaryOp",
           "left": {
             "_type": "AST.Identifier",
+            "value": "FEAT_PACIMP"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.UnaryOp",
+            "expr": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_PACQARMA5"
+            },
+            "op": "!"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_PACIMP"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.UnaryOp",
+            "expr": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_PACQARMA3"
+            },
+            "op": "!"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
             "value": "FEAT_AA64EL1"
           },
           "op": "-->",
@@ -28632,7 +28925,7 @@
                   "value": 1
                 }
               },
-              "op": "||",
+              "op": "&&",
               "right": {
                 "_type": "AST.BinaryOp",
                 "left": {
@@ -30517,46 +30810,6 @@
                 "_type": "AST.Integer",
                 "value": 1
               }
-            }
-          }
-        },
-        {
-          "_type": "AST.BinaryOp",
-          "left": {
-            "_type": "AST.Identifier",
-            "value": "FEAT_AA64EL1"
-          },
-          "op": "-->",
-          "right": {
-            "_type": "AST.BinaryOp",
-            "left": {
-              "_type": "AST.BinaryOp",
-              "left": {
-                "_type": "AST.Function",
-                "arguments": [
-                  {
-                    "_type": "Types.Field",
-                    "value": {
-                      "field": "EIESB",
-                      "instance": null,
-                      "name": "ID_AA64MMFR4_EL1",
-                      "slices": null,
-                      "state": "AArch64"
-                    }
-                  }
-                ],
-                "name": "UInt"
-              },
-              "op": ">=",
-              "right": {
-                "_type": "AST.Integer",
-                "value": 1
-              }
-            },
-            "op": "-->",
-            "right": {
-              "_type": "AST.Identifier",
-              "value": "FEAT_IESB"
             }
           }
         }
@@ -32806,8 +33059,16 @@
         {
           "_type": "AST.BinaryOp",
           "left": {
-            "_type": "AST.Identifier",
-            "value": "FEAT_AA32EL0"
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64EL1"
+            },
+            "op": "&&",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA32EL0"
+            }
           },
           "op": "-->",
           "right": {
@@ -35514,7 +35775,7 @@
           "op": "-->",
           "right": {
             "_type": "AST.Identifier",
-            "value": "v9Ap4"
+            "value": "v8Ap0"
           }
         },
         {
@@ -37664,7 +37925,7 @@
             "_type": "AST.Identifier",
             "value": "FEAT_EL0"
           },
-          "op": "<->",
+          "op": "-->",
           "right": {
             "_type": "AST.BinaryOp",
             "left": {
@@ -37709,7 +37970,7 @@
             "_type": "AST.Identifier",
             "value": "FEAT_EL1"
           },
-          "op": "<->",
+          "op": "-->",
           "right": {
             "_type": "AST.BinaryOp",
             "left": {
@@ -37754,7 +38015,7 @@
             "_type": "AST.Identifier",
             "value": "FEAT_EL2"
           },
-          "op": "<->",
+          "op": "-->",
           "right": {
             "_type": "AST.BinaryOp",
             "left": {
@@ -37799,7 +38060,7 @@
             "_type": "AST.Identifier",
             "value": "FEAT_EL3"
           },
-          "op": "<->",
+          "op": "-->",
           "right": {
             "_type": "AST.BinaryOp",
             "left": {
@@ -37830,12 +38091,146 @@
           "_type": "AST.BinaryOp",
           "left": {
             "_type": "AST.Identifier",
+            "value": "FEAT_AA32"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA32EL0"
+          }
+        }
+      ],
+      "description": null,
+      "name": "FEAT_AA32",
+      "title": null,
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "_type": "Parameters.Boolean",
+      "configured_by": "user",
+      "constraints": [
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA64"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.BinaryOp",
+              "left": {
+                "_type": "AST.BinaryOp",
+                "left": {
+                  "_type": "AST.Identifier",
+                  "value": "FEAT_AA64EL0"
+                },
+                "op": "||",
+                "right": {
+                  "_type": "AST.Identifier",
+                  "value": "FEAT_AA64EL1"
+                }
+              },
+              "op": "||",
+              "right": {
+                "_type": "AST.Identifier",
+                "value": "FEAT_AA64EL2"
+              }
+            },
+            "op": "||",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64EL3"
+            }
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.BinaryOp",
+            "left": {
+              "_type": "AST.BinaryOp",
+              "left": {
+                "_type": "AST.BinaryOp",
+                "left": {
+                  "_type": "AST.Identifier",
+                  "value": "FEAT_AA64EL0"
+                },
+                "op": "||",
+                "right": {
+                  "_type": "AST.Identifier",
+                  "value": "FEAT_AA64EL1"
+                }
+              },
+              "op": "||",
+              "right": {
+                "_type": "AST.Identifier",
+                "value": "FEAT_AA64EL2"
+              }
+            },
+            "op": "||",
+            "right": {
+              "_type": "AST.Identifier",
+              "value": "FEAT_AA64EL3"
+            }
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA64"
+          }
+        }
+      ],
+      "description": null,
+      "name": "FEAT_AA64",
+      "title": null,
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "_type": "Parameters.Boolean",
+      "configured_by": "user",
+      "constraints": [
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
             "value": "FEAT_AA32EL0"
           },
           "op": "-->",
           "right": {
             "_type": "AST.Identifier",
             "value": "v8Ap0"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA32EL0"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_EL0"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA32EL0"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA32"
           }
         }
       ],
@@ -37890,6 +38285,18 @@
             "_type": "AST.Identifier",
             "value": "FEAT_AA32EL0"
           }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA32EL1"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_EL1"
+          }
         }
       ],
       "description": null,
@@ -37926,6 +38333,18 @@
           "right": {
             "_type": "AST.Identifier",
             "value": "FEAT_AA32EL1"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA32EL2"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_EL2"
           }
         }
       ],
@@ -37984,6 +38403,18 @@
             "_type": "AST.Identifier",
             "value": "FEAT_AA32EL2"
           }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA32EL3"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_EL3"
+          }
         }
       ],
       "description": null,
@@ -38032,6 +38463,18 @@
           "right": {
             "_type": "AST.Identifier",
             "value": "FEAT_AA64EL1"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA64EL0"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_EL0"
           }
         }
       ],
@@ -38122,6 +38565,18 @@
             "_type": "AST.Identifier",
             "value": "FEAT_AA64EL3"
           }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA64EL1"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_EL1"
+          }
         }
       ],
       "description": null,
@@ -38178,6 +38633,18 @@
           "right": {
             "_type": "AST.Identifier",
             "value": "FEAT_AA64EL3"
+          }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA64EL2"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_EL2"
           }
         }
       ],
@@ -38236,6 +38703,18 @@
             "_type": "AST.Identifier",
             "value": "FEAT_AA64EL2"
           }
+        },
+        {
+          "_type": "AST.BinaryOp",
+          "left": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_AA64EL3"
+          },
+          "op": "-->",
+          "right": {
+            "_type": "AST.Identifier",
+            "value": "FEAT_EL3"
+          }
         }
       ],
       "description": null,
@@ -38244,21 +38723,6 @@
       "values": [
         true,
         false
-      ]
-    },
-    {
-      "_type": "Parameters.Integer",
-      "configured_by": "user",
-      "constraints": [],
-      "description": null,
-      "name": "IMPDEF_OFFSET",
-      "title": null,
-      "values": [
-        {
-          "_type": "Index",
-          "end": 64,
-          "start": 32
-        }
       ]
     }
   ]
