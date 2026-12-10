@@ -58,7 +58,8 @@ def range:
 def fld:
 	(if (.condstr.text) then "\t\(.condstr.text)"
 	 else "" end) as $cond |
-	"\(.type)\t\(.range | range)\t\(.name)\($cond)";
+	(if ((.values | length) > 0) then "\t\(.values)" else "" end) as $values |
+	"\(.type)\t\(.range | range)\t\(.name)\($cond)\($values)";
 
 def condition(source):
 	"# \(source) cond: \(.condition | walknode)";
@@ -76,6 +77,20 @@ def dumpconstants:
 		(.start | binvalue), "\t[...]", (.end | binvalue)
 	elif (._type == "Values.ConditionalValue") then
 		"\(.values.values[] | dumpconstants)\t\(condition("Value"))"
+ 	else	# Debug catch all
+		.
+	end;
+
+def shortdumpconstants:
+	def binval:
+		.value | unquote;
+
+	if   (._type == "Values.Value") then
+		binval
+	elif (._type == "Values.ValueRange") then
+		(.start | binval), "\t[...]", (.end | binval)
+	elif (._type == "Values.ConditionalValue") then
+		"\(.values.values[] | shortdumpconstants)(\(condition("Value")))"
  	else	# Debug catch all
 		.
 	end;
@@ -136,6 +151,9 @@ def mergerangesets(base):
 def depthstr(depth):
 	[ range(0, depth) ] | map(32, 32) | implode;
 
+def fieldvalues:
+	.values? | .values | map(shortdumpconstants);
+
 def walkfields(depth):
 	depthstr(depth) as $dep |
 	if   (._type == "Fields.Reserved" and .value == "RES0") then
@@ -167,7 +185,7 @@ def walkfields(depth):
 		dumpenum,
 		"EndEnum"
 	elif (._type == "Fields.Field") then
-		{ type: "Field", name: .name, range: .rangeset[], condstr: .condstr } |
+		{ type: "Field", name: .name, range: .rangeset[], condstr: .condstr, values: fieldvalues } |
 		"\($dep)\(fld)"
 	elif (._type == "Fields.Reserved") then
 		{ type: "Field", name: .value, range: .rangeset[], condstr: .condstr } |
